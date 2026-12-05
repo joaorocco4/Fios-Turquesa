@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #103d43;
+  --color-mist: #d8eae6;
+}
+html { scroll-behavior: smooth; }
+body { background: #f9fbf7; color: var(--color-ink); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #22a9cf; outline-offset: 4px; }
+.hero { min-height: 100svh; background: #04232d; }
+.ocean { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(ellipse at 12% 21%,#08252e 3%,transparent 31%), radial-gradient(ellipse at 3% 48%,#4aa49e 0%,transparent 32%),linear-gradient(55deg,#001014 7%,#082f39 18%,#3e9698 25%,#185961 32%,#051920 45%,#1b6b75 60%,#8bc8bc 70%,#104350 80%); }
+.orb { position:absolute; width:84vw; height:111vh; min-height:560px; right:-19vw; top:-29vh; border-radius:49% 45% 46% 51%; transform:rotate(21deg); background: radial-gradient(ellipse at 33% 45%,#519d9c 0%,transparent 28%),radial-gradient(ellipse at 54% 58%,#021016 8%,transparent 48%),linear-gradient(117deg,#072a34 8%,#70b3ad 16%,#133943 27%,#28636d 37%,#09222c 59%,#12495c 76%,#5eaaa8 91%,#122c34 96%); box-shadow: inset 3px -5px 6px #81b7ad,inset 16px -19px 22px #06222d, -5px 7px 15px #062b31; animation: drift 19s ease-in-out infinite alternate; }
+.ocean::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#0011188a,transparent 26%,transparent 76%,#01151e55); }
+@keyframes drift { to {transform:translate(-2%,3%) rotate(17deg);} }
+.hero-title {font-size:clamp(2.6rem,5vw,5.7rem);font-weight:350;letter-spacing:-.06em;line-height:1.05;text-shadow:0 1px 16px #05252d75;}
+.hero-title em {font-weight:300;}
+.brand {font-size:1.08rem;font-weight:650;letter-spacing:-.045em;}
+.brand small {font-size:.68rem;font-weight:400;letter-spacing:.02em;}
+.scroll-link,.kicker {font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;}
+.scroll-icon {display:grid;place-items:center;border:1px solid #ffffff88;border-radius:50%;width:42px;height:42px;font-size:1rem;}
+.kicker {margin-bottom:12px;}
+h2 {font-size:clamp(2.8rem,5vw,5rem);line-height:1.05;font-weight:350;letter-spacing:-.06em;}
+.pill {display:inline-block;border:1px solid currentColor;border-radius:99px;padding:12px 25px;}
+.pill:hover {text-decoration:underline;}
+details {border-top:1px solid #a5b9b7;padding:15px 0;}
+summary {cursor:pointer;}
+details p {padding-top:12px;}
+.crop-1 {transform:scale(2.5);transform-origin:50% 45%;}
+.crop-2 {transform:scale(2.3);transform-origin:48% 86%;}
+@media(max-width:650px){.orb{width:130vw;right:-67vw;top:-15vh;height:88vh;}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.orb{animation:none;}}
