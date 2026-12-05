@@ -5,19 +5,24 @@ const links = [["Peças", "#pecas"], ["O ateliê", "#atelie"], ["Encomendas", "#
 
 export default function Home() {
   return <main>
-    <section aria-label="Fios Turquesa Crochet" className="hero relative isolate overflow-hidden text-white">
-      <div className="ocean" aria-hidden="true"><div className="orb" /></div>
-      <header className="absolute inset-x-0 top-0 z-10 flex items-start justify-between px-[7vw] py-8 md:px-[11vw] md:py-10">
+    <section id="inicio" aria-label="Fios Turquesa Crochet" className="hero relative isolate overflow-hidden text-white">
+      <div className="ocean" aria-hidden="true" />
+      <header className="hero-header">
         <a href="#inicio" className="brand">fios turquesa <small>crochet</small></a>
-        <nav aria-label="Menu principal" className="flex flex-col items-end gap-1 text-xs uppercase tracking-wider">
-          {links.map(([label, url]) => <a className="px-1 py-1 hover:underline" key={label} href={url}>{label}</a>)}
+        <span className="location">Curitiba · PR</span>
+        <nav aria-label="Menu principal" className="hero-menu">
+          {links.map(([label, url]) => <a key={label} href={url}>{label}</a>)}
         </nav>
       </header>
-      <div id="inicio" className="absolute inset-0 grid place-content-center text-center">
-        <h1 className="hero-title">Fios <em>Turquesa</em></h1>
-        <span aria-hidden="true" className="mx-auto mt-8 size-1.5 rounded-full bg-white"/>
-      </div>
-      <a href="#pecas" className="scroll-link absolute bottom-[8%] left-[7vw] flex items-center gap-3 md:left-[11vw]"><span className="scroll-icon" aria-hidden="true">↓</span>Ver peças</a>
+      <h1 className="hero-title">F<em>i</em>os Turquesa</h1>
+      <span className="hero-dot" aria-hidden="true" />
+      <a href="#pecas" className="scroll-link" aria-label="Rolar para ver as peças">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><path id="scroll-ring" d="M32,32 m-23,0 a23,23 0 1,1 46,0 a23,23 0 1,1 -46,0" /></defs>
+          <text><textPath href="#scroll-ring" textLength="143">VER PEÇAS · VER PEÇAS · </textPath></text>
+          <g fill="none" stroke="currentColor" strokeWidth="1.25"><ellipse cx="32" cy="32" rx="5.5" ry="8"/><path d="M32 28v7m-2.5-2.5L32 35l2.5-2.5"/></g>
+        </svg>
+      </a>
     </section>
     <section id="pecas" className="mx-auto grid max-w-[1320px] gap-10 px-[7vw] py-18 md:grid-cols-2 md:gap-16 md:py-28">
       <Gallery />
