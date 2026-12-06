@@ -1,5 +1,5 @@
 @import "tailwindcss";
-:root{--tinta:#242320;--luz:#fff286;--papel:#f8f7f3}
+:root{--tinta:#242320;--luz:#55bde0;--papel:#f8f7f3}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--papel);color:var(--tinta);font:14px/1.4 Arial,sans-serif}
 button,a{color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .cab{position:absolute;inset:0 0 auto;z-index:2;color:var(--luz);display:flex;align-items:center;justify-content:space-between;padding:15px 2.6vw}
