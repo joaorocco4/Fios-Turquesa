@@ -1,0 +1,45 @@
+name: Publicar na Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fios-turquesa-production
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar os arquivos do commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir site
+          curl --fail --silent --show-error --location --retry 3 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" \
+            -o "$RUNNER_TEMP/site.tar.gz"
+          tar -xzf "$RUNNER_TEMP/site.tar.gz" --strip-components=1 -C site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Publicar o commit em produção
+        working-directory: site
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: prj_YgoCsPlkjXT6yvxg71Am92slqbf7
+          VERCEL_ORG_ID: team_s4aYvxxDCypnyxwUIFXszYxh
+        run: |
+          : "${VERCEL_TOKEN:?Cadastre VERCEL_TOKEN nos secrets do repositório}"
+          npx --yes vercel@68.6.0 deploy --prod --yes --scope joaorocco4s-projects --token "$VERCEL_TOKEN"
