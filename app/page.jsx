@@ -1,45 +1,65 @@
-import Gallery from "./gallery";
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { categorias, imagens, pecas, series } from "./catalogo";
 
 const instagram = "https://www.instagram.com/fiosturquesa.crochet/";
-const links = [["Peças", "#pecas"], ["O ateliê", "#atelie"], ["Encomendas", "#encomendas"], ["Instagram", instagram]];
+const valor = p => p.preco ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(p.preco) : "Sob consulta";
+const foto = nome => imagens + nome + ".jpg";
 
 export default function Home() {
-  return <main>
-    <section id="inicio" aria-label="Fios Turquesa Crochet" className="hero relative isolate overflow-hidden text-white">
-      <div className="ocean" aria-hidden="true" />
-      <header className="hero-header">
-        <a href="#inicio" className="brand">fios turquesa <small>crochet</small></a>
-        <span className="location">Curitiba · PR</span>
-        <nav aria-label="Menu principal" className="hero-menu">
-          {links.map(([label, url]) => <a key={label} href={url}>{label}</a>)}
-        </nav>
-      </header>
-      <h1 className="hero-title">F<em>i</em>os Turquesa</h1>
-      <span className="hero-dot" aria-hidden="true" />
-      <a href="#pecas" className="scroll-link" aria-label="Rolar para ver as peças">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <defs><path id="scroll-ring" d="M32,32 m-23,0 a23,23 0 1,1 46,0 a23,23 0 1,1 -46,0" /></defs>
-          <text><textPath href="#scroll-ring" textLength="143">VER PEÇAS · VER PEÇAS · </textPath></text>
-          <g fill="none" stroke="currentColor" strokeWidth="1.25"><ellipse cx="32" cy="32" rx="5.5" ry="8"/><path d="M32 28v7m-2.5-2.5L32 35l2.5-2.5"/></g>
-        </svg>
-      </a>
+  const [painel, abrir] = useState("");
+  const [termo, buscar] = useState("");
+  const [filtro, filtrar] = useState("");
+  const [ativa, selecionar] = useState(null);
+  const [sacola, atualizar] = useState([]);
+  const modal = useRef(null);
+  const trilho = useRef(null);
+  useEffect(() => {
+    try {
+      const dados = JSON.parse(localStorage.getItem("ft-selecao") || "[]");
+      if (Array.isArray(dados)) atualizar(dados.filter(id => pecas.some(p => p.codigo === id)));
+    } catch {}
+  }, []);
+  useEffect(() => {
+    if (painel && !modal.current.open) modal.current.showModal();
+    if (!painel && modal.current.open) modal.current.close();
+  }, [painel]);
+  function salvar(lista) {
+    atualizar(lista);
+    try { localStorage.setItem("ft-selecao", JSON.stringify(lista)); } catch {}
+  }
+  function verPeca(p) { selecionar(p); abrir("Peça"); }
+  function escolher(nome) {
+    filtrar(nome); abrir("");
+    trilho.current?.scrollTo({ left: 0 });
+    requestAnimationFrame(() => document.getElementById("pecas")?.scrollIntoView());
+  }
+  const destaques = filtro ? pecas.filter(p => p.categoria === filtro || p.serie === filtro) : pecas.slice(0,5);
+  const resultados = pecas.filter(p => [p.nome,p.serie,p.codigo,p.categoria].join(" ").toLowerCase().includes(termo.trim().toLowerCase()));
+  return <main id="inicio">
+    <header className="cab">
+      <nav className="principal" aria-label="Navegação principal"><button className="movel" onClick={()=>abrir("Menu")}>Menu</button><button onClick={()=>abrir("Categorias")}>Categorias</button><button onClick={()=>abrir("Coleções")}>Coleções</button><a href="#pecas" onClick={()=>filtrar("")}>Peças</a><a href="#atelie">O ateliê</a></nav>
+      <a className="selo" href="#inicio" aria-label="FIOS TURQUESA, início">ft</a>
+      <nav aria-label="Ferramentas"><span className="local">Curitiba · Brasil</span><button onClick={()=>abrir("Buscar")}>Buscar</button><button onClick={()=>abrir("Sacola")}>Sacola ({sacola.length})</button></nav>
+    </header>
+    <section className="campanha">
+      <picture><source media="(max-width: 600px)" srcSet={foto("mobile")}/><img src={foto("campanha")} alt="Campanha editorial de joias com mãos e anéis" fetchPriority="high"/></picture>
+      <div className="assinatura"><h1>FIOS TURQUESA</h1><div><i>Crochê artesanal</i><strong>ATELIÊ</strong><small>CURITIBA</small></div></div>
+      <a className="descer" href="#categorias" aria-label="Explorar categorias">↓</a>
     </section>
-    <section id="pecas" className="mx-auto grid max-w-[1320px] gap-10 px-[7vw] py-18 md:grid-cols-2 md:gap-16 md:py-28">
-      <Gallery />
-      <article className="self-center">
-        <p className="kicker">Blusas de crochê</p>
-        <h2>Blusa Maré</h2>
-        <p className="mt-4">Modelo ilustrativo · Valor sob consulta</p>
-        <p className="my-7 max-w-prose">Pontos vazados, decote quadrado e ondas delicadas na barra. O tom turquesa destaca o desenho do crochê.</p>
-        <a href={instagram} className="pill">Consultar a artesã</a>
-        <details className="mt-8"><summary>Medidas e caimento</summary><p>Consulte as medidas de busto e comprimento da peça e compare com uma blusa sua.</p></details>
-        <details><summary>Entrega e pagamento</summary><p>Informe seu bairro para combinar a entrega em Curitiba e região e o pagamento diretamente com a artesã.</p></details>
-      </article>
+    <section id="categorias" className="grade" aria-label="Categorias">{categorias.map(c=><button className="tile" key={c.nome} onClick={()=>escolher(c.nome)}><img src={foto(c.foto)} alt=""/><img className="hover" src={foto(c.detalhe)} alt="" loading="lazy"/><span>{c.nome}</span></button>)}</section>
+    <section id="pecas" aria-label="Peças em destaque" className="selecao">
+      <div className="barra"><h2>{filtro || "Peças em destaque"}</h2><div>{filtro && <button onClick={()=>filtrar("")}>Ver todas</button>}<button aria-label="Peças anteriores" onClick={()=>trilho.current.scrollBy({left:-trilho.current.clientWidth,behavior:"smooth"})}>←</button><button aria-label="Próximas peças" onClick={()=>trilho.current.scrollBy({left:trilho.current.clientWidth,behavior:"smooth"})}>→</button></div></div>
+      <div ref={trilho} className="trilho">{destaques.map(p=><button className="produto" key={p.codigo} onClick={()=>verPeca(p)}><img src={foto(p.foto)} alt={p.nome} loading="lazy"/><small>{p.serie} Series</small><b>{p.codigo}</b><span>{valor(p)}</span></button>)}</div>
     </section>
-    <section id="atelie" className="grid gap-8 bg-mist px-[7vw] py-16 md:grid-cols-2 md:items-center">
-      <div><p className="kicker">Curitiba e região</p><h2>O ateliê</h2></div>
-      <div><img src="/marca.png" alt="Fios Turquesa Crochet" width="160" className="mb-5 mix-blend-multiply"/><p className="max-w-md">Uma artesã faz cada blusa à mão. Algumas já estão prontas. Outras começam com uma conversa sobre a cor e o caimento de quem vai vestir.</p></div>
-    </section>
-    <footer id="encomendas" className="bg-ink px-[7vw] py-16 text-white"><h2>Encomendas</h2><p className="my-5 max-w-lg">Conte qual modelo você imaginou. A artesã combina com você as medidas, o valor e o prazo.</p><a className="pill" href={instagram}>Conversar no Instagram</a></footer>
+    <section className="manifesto" id="atelie"><h2>FIOS QUE<br/>GANHAM FORMA<br/><em>à mão.</em></h2><p>Em Curitiba, cada peça da Fios Turquesa nasce ponto a ponto. Conheça o ateliê e converse com a artesã sobre modelos à pronta entrega e encomendas.</p><a href={instagram}>Conhecer o ateliê ↗</a></section>
+    <section className="grade" aria-label="Séries">{series.map(s=><button className="tile" key={s} onClick={()=>escolher(s)}><img loading="lazy" src={foto(s.toLowerCase()+"-series")} alt=""/><span>{s} Series</span></button>)}</section>
+    <footer><div><a href={instagram}>Instagram ↗</a><a href={instagram}>Contato</a><a href="#inicio">Voltar ao início ↑</a></div><strong>FIOS TURQUESA</strong><small>Curitiba · Catálogo demonstrativo com peças da Sarah Eisman Studio.</small></footer>
+    <dialog ref={modal} onClose={()=>abrir("")} onClick={e=>{if(e.target===modal.current) abrir("");}} aria-labelledby="dialog-title"><section className="gaveta"><div className="barra"><h2 id="dialog-title">{painel}</h2><button aria-label="Fechar" onClick={()=>abrir("")}>Fechar ×</button></div>
+      {["Menu","Categorias","Coleções"].includes(painel) && <div className="opcoes">{(painel==="Categorias"?categorias.map(c=>c.nome):painel==="Coleções"?series:[...categorias.map(c=>c.nome),...series]).map(s=><button key={s} onClick={()=>escolher(s)}>{s}</button>)}<a href="#atelie" onClick={()=>abrir("")}>O ateliê</a></div>}
+      {painel==="Buscar" && <><input autoFocus type="search" value={termo} placeholder="Buscar por peça, código ou série" aria-label="Buscar peças" onChange={e=>buscar(e.target.value)}/><div className="opcoes">{resultados.map(p=><button key={p.codigo} onClick={()=>verPeca(p)}>{p.nome}</button>)}{!resultados.length && <p>Nenhuma peça encontrada.</p>}</div></>}
+      {painel==="Peça" && ativa && <><img className="detalhe" src={foto(ativa.foto)} alt={ativa.nome}/><small>{ativa.serie} Series · {ativa.codigo}</small><h3>{ativa.nome}</h3><p>{valor(ativa)} · Peça demonstrativa</p><button className="acao" onClick={()=>{salvar([...sacola,ativa.codigo]);abrir("Sacola");}}>Adicionar à sacola</button></>}
+      {painel==="Sacola" && <>{!sacola.length && <p>Sua sacola está vazia.</p>}{sacola.map((id,i)=>{const p=pecas.find(item=>item.codigo===id);return <div className="linha" key={id+"-"+i}><img src={foto(p.foto)} alt=""/><span>{p.nome}<br/>{valor(p)}</span><button onClick={()=>salvar(sacola.filter((_,n)=>n!==i))}>Remover</button></div>;})}<p className="nota">Seleção demonstrativa. Para encomendar crochê, fale com o ateliê.</p><a className="acao" href={instagram}>Consultar no Instagram</a></>}
+    </section></dialog>
   </main>;
 }
