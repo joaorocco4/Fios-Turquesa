@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./movimento.css";
 
 export const metadata = {
   title: "Fios Turquesa Crochet | Ateliê em Curitiba",

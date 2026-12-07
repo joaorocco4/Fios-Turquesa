@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { categorias, imagens, pecas, series } from "./catalogo";
+import { iniciarMovimento } from "./movimento";
 
 const instagram = "https://www.instagram.com/fiosturquesa.crochet/";
 const emailAtelie = "marciadenise.s@gmail.com";
@@ -21,6 +22,7 @@ export default function Home() {
   const [ativa, selecionar] = useState(null);
   const [sacola, atualizar] = useState([]);
   const modal = useRef(null);
+  useEffect(iniciarMovimento, []);
   const trilho = useRef(null);
   useEffect(() => {
     try {

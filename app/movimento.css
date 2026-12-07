@@ -1,0 +1,72 @@
+.cab {
+  position: fixed; z-index: 12; min-height: 66px;
+  transition: transform .38s cubic-bezier(.22,1,.36,1), background-color .32s, color .25s;
+}
+.cab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--vidro, 0);
+  background: rgb(17 22 26 / 86%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 18%);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cab::before {
+    background: rgb(17 22 26 / 73%);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+.cab[data-hidden="true"]:not(:has(:focus-visible)) { transform: translateY(calc(-100% - 2px)); }
+.cab nav a, .cab nav button { text-transform: uppercase; position: relative; }
+.cab nav a::after, .cab nav button::after {
+  content:""; position:absolute; inset:auto 0 3px; height:1px; background:currentColor;
+  transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
+}
+.cab nav :is(a,button):hover::after {transform:scaleX(1)}
+.cab .selo { width:32px; height:37px; text-align:center; font:italic 31px/.95 Georgia; }
+.campanha picture { display:block; height:100%; }
+.campanha picture img { transform:translateY(var(--profundidade,0px)) scale(1.045); }
+.tile img { transition: opacity .42s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.tile:hover img {transform:scale(1.03)}
+.manifesto {background:#edf3ef}
+.manifesto em {color:#246377}
+.entrada {opacity:0;transform:translateY(18px);transition:opacity .65s,transform .75s cubic-bezier(.2,.7,.2,1)}
+.entrada.visivel,.entrada:focus-within {opacity:1;transform:none}
+section[id] { scroll-margin-top: 66px; }
+@media(max-width:760px){.cab {min-height:58px}.cab nav button,.cab nav a{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.cab,.entrada,.tile img{transition:none}.entrada{opacity:1;transform:none}.campanha picture img{transform:none}}
+@media (prefers-reduced-motion: no-preference) {
+  .campanha picture, .tile, .produto img {
+    transform: perspective(95vh) rotateX(var(--genie-angle, 0deg)) scaleY(var(--genie-stretch, 1));
+    transform-origin: center;
+  }
+  @supports (animation-timeline: view()) {
+    .tile, .produto {
+      view-timeline-name: --passagem;
+      view-timeline-axis: block;
+    }
+    .tile img, .produto img {
+      animation: abrir-tecido 1s linear both;
+      animation-timeline: --passagem;
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+@keyframes abrir-tecido {
+  from {
+    clip-path: polygon(34% 0, 66% 0, 74% 24%, 92% 60%, 100% 100%, 0 100%, 8% 60%, 26% 24%);
+    scale: .97 1.08;
+  }
+  52% {
+    clip-path: polygon(10% 0, 90% 0, 96% 24%, 100% 60%, 100% 100%, 0 100%, 0 60%, 4% 24%);
+    scale: .995 1.025;
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 24%, 100% 60%, 100% 100%, 0 100%, 0 60%, 0 24%);
+    scale: 1;
+  }
+}
