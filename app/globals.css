@@ -16,36 +16,30 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(460px,100%);height:100
 
 .rodape {
   position: relative;
-  padding: 6.25vw 0 2.3vw;
+  padding: 6.7vw 0 2.55vw;
   background: #fcfbf8;
-  color: #23576b;
-  border-bottom: 1px solid currentColor;
+  color: #205265;
 }
-.rodape-marca {
-  display: block;
-  width: 74%;
-  margin: auto;
-  fill: var(--luz);
-  font: 700 284px "Times New Roman", Georgia, serif;
+.rodape-marca { display:block; width:73.4%; height:auto; margin:auto; }
+.rodape-contato {
+  position:absolute; left:1.05vw; bottom:2.3vw; width:15.1vw;
+  display:grid; justify-items:start; gap:3px;
+  font:11px/1.35 "Arial Narrow", Arial, sans-serif;
+  text-transform:uppercase;
 }
-.rodape-contato, .rodape-links {
-  position: absolute;
-  bottom: 2.3vw;
-  display: grid;
-  gap: 3px;
-  font: 11px/1.35 "Arial Narrow", Arial, sans-serif;
-  text-transform: uppercase;
-}
-.rodape-contato {left: 1.05vw; width: clamp(185px,15vw,310px)}
-.rodape-links {right: 1.05vw; text-align: right; max-width: 25%}
-.rodape a {font: inherit; letter-spacing: 0}
-.rodape a:hover {text-decoration: underline}
-.rodape-contato p {margin: 16px 0 8px}
-.rodape-chamada {display:flex; align-items:center; justify-content:space-between; padding:4px 9px; border:1px solid}
-.rodape-chamada span {font: 18px/1 Georgia}
-.rodape small {margin-top:4px; font:10px Georgia, serif; text-align:inherit; text-transform:none}
+.rodape-contato a { font:inherit; letter-spacing:0; }
+.rodape-contato a:hover { text-decoration:underline; }
+.rodape-contato p { margin:19px 0 10px; }
+.rodape-email { display:flex; width:100%; min-height:27px; border:1px solid currentColor; }
+.rodape-email input { min-width:0; flex:1; padding:3px 9px; font:inherit; }
+.rodape-email input::placeholder { text-transform:uppercase; color:inherit; opacity:1; }
+.rodape-email button { display:grid; place-items:center; width:28px; }
+.rodape-email button span { width:9px; height:9px; border-top:1px solid; border-right:1px solid; transform:rotate(45deg); }
+.rodape .rodape-direitos { position:absolute; bottom:2.75vw; right:1.05vw; font:10px Georgia,serif; text-align:right; }
 @media(max-width:850px){
-  .rodape {display:grid; grid-template-columns:1fr 1fr; gap:28px 16px; padding:45px 4vw 22px}
-  .rodape-marca {grid-column:1/-1; width:100%}
-  .rodape-contato,.rodape-links {position:static; width:auto; max-width:none; align-self:end}
+  .rodape {display:grid; gap:26px; padding:42px 5vw 22px;}
+  .rodape-marca {width:100%;}
+  .rodape-contato {position:static; width:min(288px,100%);}
+  .rodape-email {min-height:40px;}
+  .rodape .rodape-direitos {position:static; text-align:right;}
 }

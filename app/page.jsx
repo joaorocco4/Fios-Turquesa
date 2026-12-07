@@ -3,6 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { categorias, imagens, pecas, series } from "./catalogo";
 
 const instagram = "https://www.instagram.com/fiosturquesa.crochet/";
+const emailAtelie = "marciadenise.s@gmail.com";
+
+function solicitarNovidades(event) {
+  event.preventDefault();
+  const email = new FormData(event.currentTarget).get("email").trim();
+  const mensagem = "Olá! Gostaria de receber novidades da Fios Turquesa em " + email + ".";
+  window.location.href = "mailto:" + emailAtelie + "?subject=Novidades%20da%20Fios%20Turquesa&body=" + encodeURIComponent(mensagem);
+}
 const valor = p => p.preco ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(p.preco) : "Sob consulta";
 const foto = nome => imagens + nome + ".jpg";
 
@@ -55,22 +63,17 @@ export default function Home() {
     <section className="manifesto" id="atelie"><h2>FIOS QUE<br/>GANHAM FORMA<br/><em>à mão.</em></h2><p>Em Curitiba, cada peça da Fios Turquesa nasce ponto a ponto. Conheça o ateliê e converse com a artesã sobre modelos à pronta entrega e encomendas.</p><a href={instagram}>Conhecer o ateliê ↗</a></section>
     <section className="grade" aria-label="Séries">{series.map(s=><button className="tile" key={s} onClick={()=>escolher(s)}><img loading="lazy" src={foto(s.toLowerCase()+"-series")} alt=""/><span>{s} Series</span></button>)}</section>
     <footer className="rodape">
-      <svg className="rodape-marca" viewBox="0 0 1400 440" role="img" aria-label="FIOS TURQUESA ATELIÊ">
-        <text x="700" y="207" textAnchor="middle" textLength="1386" lengthAdjust="spacingAndGlyphs">FIOS TURQUESA</text>
-        <text x="700" y="425" textAnchor="middle" textLength="595" lengthAdjust="spacingAndGlyphs">ATELIÊ</text>
-      </svg>
+      <img className="rodape-marca" src="/assinatura-rodape.svg" width="1400" height="420" alt="FIOS TURQUESA ATELIÊ" />
       <section className="rodape-contato" aria-label="Contato">
         <a href={instagram}>Instagram</a>
-        <a href={instagram}>Contato</a>
+        <a href={"mailto:" + emailAtelie}>Contato</a>
         <p>Conheça o universo Fios Turquesa</p>
-        <a className="rodape-chamada" href="#atelie">Visitar o ateliê <span aria-hidden="true">›</span></a>
+        <form className="rodape-email" onSubmit={solicitarNovidades}>
+          <input type="email" name="email" required autoComplete="email" aria-label="Seu e-mail" placeholder="Seu e-mail" />
+          <button type="submit" aria-label="Solicitar novidades pelo aplicativo de e-mail" title="Abrir pedido no seu aplicativo de e-mail"><span aria-hidden="true"/></button>
+        </form>
       </section>
-      <section className="rodape-links" aria-label="Navegação do rodapé">
-        <a href="#categorias">Categorias</a>
-        <a href="#pecas" onClick={()=>filtrar("")}>Todas as peças</a>
-        <a href="#inicio">Voltar ao início</a>
-        <small>© Fios Turquesa · Curitiba · Joias demonstrativas: Sarah Eisman Studio.</small>
-      </section>
+      <small className="rodape-direitos">© {new Date().getFullYear()} Fios Turquesa — Todos os direitos reservados.</small>
     </footer>
     <dialog ref={modal} onClose={()=>abrir("")} onClick={e=>{if(e.target===modal.current) abrir("");}} aria-labelledby="dialog-title"><section className="gaveta"><div className="barra"><h2 id="dialog-title">{painel}</h2><button aria-label="Fechar" onClick={()=>abrir("")}>Fechar ×</button></div>
       {["Menu","Categorias","Coleções"].includes(painel) && <div className="opcoes">{(painel==="Categorias"?categorias.map(c=>c.nome):painel==="Coleções"?series:[...categorias.map(c=>c.nome),...series]).map(s=><button key={s} onClick={()=>escolher(s)}>{s}</button>)}<a href="#atelie" onClick={()=>abrir("")}>O ateliê</a></div>}
