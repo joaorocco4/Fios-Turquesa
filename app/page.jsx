@@ -54,7 +54,24 @@ export default function Home() {
     </section>
     <section className="manifesto" id="atelie"><h2>FIOS QUE<br/>GANHAM FORMA<br/><em>à mão.</em></h2><p>Em Curitiba, cada peça da Fios Turquesa nasce ponto a ponto. Conheça o ateliê e converse com a artesã sobre modelos à pronta entrega e encomendas.</p><a href={instagram}>Conhecer o ateliê ↗</a></section>
     <section className="grade" aria-label="Séries">{series.map(s=><button className="tile" key={s} onClick={()=>escolher(s)}><img loading="lazy" src={foto(s.toLowerCase()+"-series")} alt=""/><span>{s} Series</span></button>)}</section>
-    <footer><div><a href={instagram}>Instagram ↗</a><a href={instagram}>Contato</a><a href="#inicio">Voltar ao início ↑</a></div><strong>FIOS TURQUESA</strong><small>Curitiba · Catálogo demonstrativo com peças da Sarah Eisman Studio.</small></footer>
+    <footer className="rodape">
+      <svg className="rodape-marca" viewBox="0 0 1400 440" role="img" aria-label="FIOS TURQUESA ATELIÊ">
+        <text x="700" y="207" textAnchor="middle" textLength="1386" lengthAdjust="spacingAndGlyphs">FIOS TURQUESA</text>
+        <text x="700" y="425" textAnchor="middle" textLength="595" lengthAdjust="spacingAndGlyphs">ATELIÊ</text>
+      </svg>
+      <section className="rodape-contato" aria-label="Contato">
+        <a href={instagram}>Instagram</a>
+        <a href={instagram}>Contato</a>
+        <p>Conheça o universo Fios Turquesa</p>
+        <a className="rodape-chamada" href="#atelie">Visitar o ateliê <span aria-hidden="true">›</span></a>
+      </section>
+      <section className="rodape-links" aria-label="Navegação do rodapé">
+        <a href="#categorias">Categorias</a>
+        <a href="#pecas" onClick={()=>filtrar("")}>Todas as peças</a>
+        <a href="#inicio">Voltar ao início</a>
+        <small>© Fios Turquesa · Curitiba · Joias demonstrativas: Sarah Eisman Studio.</small>
+      </section>
+    </footer>
     <dialog ref={modal} onClose={()=>abrir("")} onClick={e=>{if(e.target===modal.current) abrir("");}} aria-labelledby="dialog-title"><section className="gaveta"><div className="barra"><h2 id="dialog-title">{painel}</h2><button aria-label="Fechar" onClick={()=>abrir("")}>Fechar ×</button></div>
       {["Menu","Categorias","Coleções"].includes(painel) && <div className="opcoes">{(painel==="Categorias"?categorias.map(c=>c.nome):painel==="Coleções"?series:[...categorias.map(c=>c.nome),...series]).map(s=><button key={s} onClick={()=>escolher(s)}>{s}</button>)}<a href="#atelie" onClick={()=>abrir("")}>O ateliê</a></div>}
       {painel==="Buscar" && <><input autoFocus type="search" value={termo} placeholder="Buscar por peça, código ou série" aria-label="Buscar peças" onChange={e=>buscar(e.target.value)}/><div className="opcoes">{resultados.map(p=><button key={p.codigo} onClick={()=>verPeca(p)}>{p.nome}</button>)}{!resultados.length && <p>Nenhuma peça encontrada.</p>}</div></>}
