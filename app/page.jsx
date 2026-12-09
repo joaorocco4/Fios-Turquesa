@@ -62,7 +62,16 @@ export default function Home() {
       <div className="barra"><h2>{filtro || "Peças em destaque"}</h2><div>{filtro && <button onClick={()=>filtrar("")}>Ver todas</button>}<button aria-label="Peças anteriores" onClick={()=>trilho.current.scrollBy({left:-trilho.current.clientWidth,behavior:"smooth"})}>←</button><button aria-label="Próximas peças" onClick={()=>trilho.current.scrollBy({left:trilho.current.clientWidth,behavior:"smooth"})}>→</button></div></div>
       <div ref={trilho} className="trilho">{destaques.map(p=><button className="produto" key={p.codigo} onClick={()=>verPeca(p)}><img src={foto(p.foto)} alt={p.nome} loading="lazy"/><small>{p.serie} Series</small><b>{p.codigo}</b><span>{valor(p)}</span></button>)}</div>
     </section>
-    <section className="manifesto" id="atelie"><h2>FIOS QUE<br/>GANHAM FORMA<br/><em>à mão.</em></h2><p>Em Curitiba, cada peça da Fios Turquesa nasce ponto a ponto. Conheça o ateliê e converse com a artesã sobre modelos à pronta entrega e encomendas.</p><a href={instagram}>Conhecer o ateliê ↗</a></section>
+    <section className="manifesto" id="atelie">
+      <h2>FIOS QUE<br/>GANHAM FORMA<br/><em>feitos à mão.</em></h2>
+      <p>Em Curitiba, cada peça da Fios Turquesa nasce ponto a ponto. Conheça o ateliê e converse com a artesã sobre modelos à pronta entrega e encomendas.</p>
+      <a href={instagram}>
+        <span className="janela"><span className="rotulo">
+          <span>Conhecer o ateliê</span>
+          <span aria-hidden="true">Conhecer o ateliê</span>
+        </span></span>
+      </a>
+    </section>
     <section className="grade" aria-label="Séries">{series.map(s=><button className="tile" key={s} onClick={()=>escolher(s)}><img loading="lazy" src={foto(s.toLowerCase()+"-series")} alt=""/><span>{s} Series</span></button>)}</section>
     <footer className="rodape">
       <img className="rodape-marca" src="/assinatura-rodape.svg" width="1400" height="420" alt="FIOS TURQUESA ATELIÊ" />
